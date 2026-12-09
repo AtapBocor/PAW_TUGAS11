@@ -4,6 +4,9 @@ from sqlalchemy.orm import Session
 from app.database import engine
 from app.models import Matkul
 
+# Bagian 2 poin 4 (percobaan): db.commit() dihapus -> db.refresh(baru) gagal
+# (InvalidRequestError: instance bukan persistent), sesi ditutup (rollback),
+# dan baris percobaan IF25-21040 tidak tersimpan (cek psql: 0 baris).
 with Session(engine) as db:
     # Bagian 2 poin 3: tambahkan satu mata kuliah (hanya bila belum ada,
     # supaya skrip aman dijalankan dua kali)
