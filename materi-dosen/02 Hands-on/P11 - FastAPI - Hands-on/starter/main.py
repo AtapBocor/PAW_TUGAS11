@@ -68,5 +68,16 @@ def tambah_matkul(m: MatkulIn):
     return baru
 
 
-# TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+@app.put("/matkul/{kode}")
+def ubah_matkul(kode: str, m: MatkulIn):
+    for x in DATA:
+        if x["kode"] == kode:
+            x.update(m.model_dump())
+            return x
+    raise HTTPException(
+        status_code=404, detail=f"Mata kuliah {kode} tidak ditemukan"
+    )
+
+
+# TODO 4: DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
