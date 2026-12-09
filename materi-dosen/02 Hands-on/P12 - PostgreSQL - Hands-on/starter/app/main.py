@@ -29,6 +29,9 @@ class MatkulOut(MatkulIn):
 DB = Annotated[Session, Depends(get_db)]
 
 
+# Bagian 3 poin 4 dibuktikan dengan restart: POST IF25-21055 (Sistem Operasi)
+# tetap muncul di GET /matkul setelah server dimatikan dan dinyalakan lagi,
+# karena data tersimpan di PostgreSQL (bukan list Python di memori).
 @app.get("/matkul", response_model=list[MatkulOut])
 def daftar_matkul(db: DB, sks: int | None = None, batas: int = 10):
     q = select(Matkul)
