@@ -5,6 +5,17 @@ from app.database import engine
 from app.models import Matkul
 
 with Session(engine) as db:
+    # Bagian 2 poin 3: tambahkan satu mata kuliah (hanya bila belum ada,
+    # supaya skrip aman dijalankan dua kali)
+    sudah_ada = db.scalars(
+        select(Matkul).where(Matkul.kode == "IF25-21030")
+    ).first()
+    if sudah_ada is None:
+        baru = Matkul(kode="IF25-21030", nama="Kecerdasan Buatan", sks=3)
+        db.add(baru)
+        db.commit()  # simpan permanen ke PostgreSQL
+        db.refresh(baru)  # isi id baru
+
     # Bagian 2 poin 2: cetak mata kuliah ber-SKS 3 urut nama
     semua = db.scalars(
         select(Matkul).where(Matkul.sks == 3).order_by(Matkul.nama)
