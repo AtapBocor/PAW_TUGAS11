@@ -1,3 +1,4 @@
+import asyncio
 import os
 from typing import Literal
 
@@ -55,6 +56,9 @@ async def tanya_llm(sistem: str, isi: str) -> str:
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas(m: TeksIn):
     if MODE == "tiruan":
+        jeda = int(os.environ.get("LLM_DELAY", "0"))  # jeda buatan untuk uji tombol Batal
+        if jeda:
+            await asyncio.sleep(jeda)
         return Ringkasan(
             poin=[
                 "Ini contoh ringkasan dari mode tiruan.",
