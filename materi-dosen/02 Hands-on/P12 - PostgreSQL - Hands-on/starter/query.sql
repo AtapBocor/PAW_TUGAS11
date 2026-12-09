@@ -26,3 +26,12 @@ JOIN mahasiswa mhs ON mhs.id = krs.mahasiswa_id
 JOIN matkul mat ON mat.id = krs.matkul_id
 WHERE krs.semester = 3
 ORDER BY mhs.nama, mat.kode;
+
+-- Bagian 1 poin 4: total SKS per mahasiswa yang di atas 6 (GROUP BY + HAVING)
+SELECT mhs.nama AS nama_mahasiswa, SUM(mat.sks) AS total_sks
+FROM krs
+JOIN mahasiswa mhs ON mhs.id = krs.mahasiswa_id
+JOIN matkul mat ON mat.id = krs.matkul_id
+GROUP BY mhs.nama
+HAVING SUM(mat.sks) > 6
+ORDER BY total_sks DESC, mhs.nama;
