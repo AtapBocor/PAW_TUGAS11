@@ -10,3 +10,11 @@ SELECT current_database();
 SELECT count(*) AS jml_mahasiswa FROM mahasiswa;
 SELECT count(*) AS jml_matkul FROM matkul;
 SELECT count(*) AS jml_krs FROM krs;
+
+-- Bagian 1 poin 2: tambahkan diri ke mahasiswa, ambil tiga mata kuliah (semester 3) ke krs
+INSERT INTO mahasiswa (nim, nama) VALUES ('124140145', 'Hanif');
+INSERT INTO krs (mahasiswa_id, matkul_id, semester)
+SELECT m.id, k.id, 3
+FROM mahasiswa m, matkul k
+WHERE m.nim = '124140145'
+  AND k.kode IN ('IF25-22014', 'IF25-22017', 'IF25-21012');
